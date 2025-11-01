@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏏 IPL Fixture Scheduler 2025</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #001f4d, #0a58ca, #5a189a);
+      background-size: 400% 400%;
+      animation: bgFlow 12s infinite alternate ease-in-out;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @keyframes bgFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffd700;
+      text-shadow: 0 0 15px #ff0, 0 0 25px #f0f;
+      letter-spacing: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .filter-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    label {
+      font-size: 1.1rem;
+    }
+
+    select {
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    select:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .fixture-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .match-card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 1.2rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, background 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .match-card:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 20px #00ffff, 0 0 30px #ff00ff;
+    }
+
+    .teams {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #00ffcc;
+      margin-bottom: 0.6rem;
+      text-shadow: 0 0 10px #00ffff;
+    }
+
+    .details {
+      font-size: 1rem;
+      color: #f5f5f5;
+      line-height: 1.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    footer span {
+      color: #ffb300;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        font-size: 1.5rem;
+      }
+      .teams {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>🏆 IPL Fixture Scheduler 2025</header>
+
+  <div class="filter-section">
+    <label for="teamSelect">🔍 Filter by Team:</label>
+    <select id="teamSelect" onchange="filterFixtures()">
+      <option value="all">All Teams</option>
+      <option value="CSK">Chennai Super Kings</option>
+      <option value="MI">Mumbai Indians</option>
+      <option value="RCB">Royal Challengers Bengaluru</option>
+      <option value="KKR">Kolkata Knight Riders</option>
+      <option value="RR">Rajasthan Royals</option>
+      <option value="SRH">Sunrisers Hyderabad</option>
+      <option value="PBKS">Punjab Kings</option>
+      <option value="DC">Delhi Capitals</option>
+    </select>
+  </div>
+
+  <div class="fixture-container" id="fixtureContainer"></div>
+
+  <footer>
+    Created by <span>Ganesh Babu A</span> | B.Tech CSE | Cape Institute of Technology
+  </footer>
+
+  <script>
+    const fixtures = [
+      { team1: "CSK", team2: "MI", date: "March 29, 2025", venue: "Chennai" },
+      { team1: "RCB", team2: "KKR", date: "March 30, 2025", venue: "Bengaluru" },
+      { team1: "SRH", team2: "RR", date: "March 31, 2025", venue: "Hyderabad" },
+      { team1: "PBKS", team2: "DC", date: "April 1, 2025", venue: "Mohali" },
+      { team1: "MI", team2: "RCB", date: "April 3, 2025", venue: "Mumbai" },
+      { team1: "KKR", team2: "CSK", date: "April 4, 2025", venue: "Kolkata" },
+      { team1: "DC", team2: "SRH", date: "April 6, 2025", venue: "Delhi" },
+      { team1: "RR", team2: "PBKS", date: "April 7, 2025", venue: "Jaipur" },
+      { team1: "CSK", team2: "RCB", date: "April 10, 2025", venue: "Chennai" },
+      { team1: "MI", team2: "KKR", date: "April 12, 2025", venue: "Mumbai" },
+      { team1: "PBKS", team2: "SRH", date: "April 14, 2025", venue: "Mohali" },
+      { team1: "DC", team2: "RR", date: "April 15, 2025", venue: "Delhi" },
+    ];
+
+    const fixtureContainer = document.getElementById("fixtureContainer");
+
+    function displayFixtures(filtered) {
+      fixtureContainer.innerHTML = "";
+      filtered.forEach(match => {
+        const div = document.createElement("div");
+        div.classList.add("match-card");
+        div.innerHTML = `
+          <div class="teams">${match.team1} 🆚 ${match.team2}</div>
+          <div class="details">
+            📅 <strong>${match.date}</strong><br>
+            📍 ${match.venue}
+          </div>
+        `;
+        fixtureContainer.appendChild(div);
+      });
+    }
+
+    function filterFixtures() {
+      const team = document.getElementById("teamSelect").value;
+      if (team === "all") {
+        displayFixtures(fixtures);
+      } else {
+        const filtered = fixtures.filter(f =>
+          f.team1 === team || f.team2 === team
+        );
+        displayFixtures(filtered);
+      }
+    }
+
+    // Initial load
+    displayFixtures(fixtures);
+  </script>
+
+</body>
+</html>
